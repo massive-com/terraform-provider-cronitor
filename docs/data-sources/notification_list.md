@@ -28,6 +28,7 @@ data "cronitor_notification_list" "this" {
 ### Read-Only
 
 - `emails` (List of String) The emails to send notifications to
+- `environments` (List of String) The environments this notification list applies to
 - `name` (String) The notification list name
 - `pagerduty` (List of String) The slack channels to send notifications to
 - `phones` (List of String) The phone numbers to send notifications to

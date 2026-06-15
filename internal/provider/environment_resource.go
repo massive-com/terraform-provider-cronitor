@@ -1,3 +1,6 @@
+// Copyright (c) Henry Whitaker
+// SPDX-License-Identifier: MIT
+
 package provider
 
 import (
