@@ -294,10 +294,25 @@ func listToListRequest(data NotificationListModel) *cronitor.NotificationList {
 	}
 }
 
+func dedup[T comparable](s []T) []T {
+	seen := map[T]bool{}
+	out := []T{}
+	for _, v := range s {
+		if !seen[v] {
+			seen[v] = true
+			out = append(out, v)
+		}
+	}
+	return out
+}
+
 func fixSliceOrder[T comparable](correct []T, incorrect *[]T) {
 	if incorrect == nil {
 		*incorrect = []T{}
 	}
+
+	// Deduplicate the API response before comparing
+	*incorrect = dedup(*incorrect)
 
 	if len(correct) != len(*incorrect) {
 		return
